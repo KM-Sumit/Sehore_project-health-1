@@ -5,6 +5,7 @@
 		FlaskConical,
 		CalendarCheck,
 		QrCode,
+		FileUp,
 		ArrowLeft,
 		LogOut,
 		ShieldCheck,
@@ -34,6 +35,11 @@
 			href: "/admin/bookings",
 			label: "Lab Test Orders",
 			icon: FlaskConical,
+		},
+		{
+			href: "/admin/reports",
+			label: "Upload Reports",
+			icon: FileUp,
 		},
 	];
 </script>

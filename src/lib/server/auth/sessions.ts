@@ -5,7 +5,6 @@ import { db } from '$lib/server/db';
 import { sessions, users } from '$lib/server/db/schema';
 import { authFallbackStore } from './fallbackStore';
 
-// ── Token hashing (Web Crypto, available in Bun) ──────────────────────────────
 
 async function hashToken(token: string): Promise<string> {
 	const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token));
@@ -14,7 +13,6 @@ async function hashToken(token: string): Promise<string> {
 		.join('');
 }
 
-// ── JWT helpers ───────────────────────────────────────────────────────────────
 
 interface TokenPayload {
 	id: string;
@@ -58,7 +56,6 @@ export async function verifyJwt(token: string): Promise<TokenPayload | null> {
 	}
 }
 
-// ── Cookie options ────────────────────────────────────────────────────────────
 
 const isProduction = (env.NODE_ENV || process.env.NODE_ENV) === 'production' || process.env.VERCEL === '1';
 
@@ -99,7 +96,6 @@ function getClientMeta(event: { request: Request; url: URL }): { ipAddress: stri
 	return { ipAddress, userAgent };
 }
 
-// ── Session lifecycle ─────────────────────────────────────────────────────────
 
 export interface AuthSession {
 	id: string;
@@ -165,10 +161,6 @@ export async function createSession(
 	};
 }
 
-/**
- * Verify the incoming request's session cookie against the DB (with signed-JWT
- * fallback when DB is unavailable). Returns null if unauthenticated or revoked.
- */
 export async function getSessionFromRequest(event: {
 	cookies: { get: (name: string) => string | undefined };
 	request: Request;
@@ -252,10 +244,10 @@ export async function refreshSession(event: {
 	request: Request;
 	url: URL;
 }): Promise<{
-		user: { id: string; name: string; email: string; role: string };
-		accessToken: string;
-		session: typeof sessions.$inferSelect;
-	} | null> {
+	user: { id: string; name: string; email: string; role: string };
+	accessToken: string;
+	session: typeof sessions.$inferSelect;
+} | null> {
 	const refreshToken = event.cookies.get('refresh_token');
 	if (!refreshToken) return null;
 

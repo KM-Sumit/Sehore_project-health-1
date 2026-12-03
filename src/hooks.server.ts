@@ -28,12 +28,12 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 	event.locals.user = session
 		? {
-				id: session.user.id,
-				name: session.user.name,
-				email: session.user.email,
-				phone: session.user.phone ?? null,
-				role: session.user.role as 'user' | 'admin' | 'doctor'
-		  }
+			id: session.user.id,
+			name: session.user.name,
+			email: session.user.email,
+			phone: session.user.phone ?? null,
+			role: session.user.role as 'user' | 'admin' | 'doctor'
+		}
 		: null;
 
 	const { pathname } = event.url;

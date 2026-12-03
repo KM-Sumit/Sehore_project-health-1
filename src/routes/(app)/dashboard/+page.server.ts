@@ -1,7 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { db } from '$lib/server/db';
-import { appointments, testBookings } from '$lib/server/db/schema';
+import { appointments, reports, testBookings } from '$lib/server/db/schema';
 import { eq, desc, sql } from 'drizzle-orm';
 import { adminStore } from '$lib/server/adminStore';
 import { getUserBookingStatus } from '$lib/server/appointments';
@@ -13,6 +13,18 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 
 	let userAppointments: any[] = [];
 	let userTestBookings: any[] = [];
+	let uploadedReports: Array<{
+		id: string;
+		bookingId: string | null;
+		reportTitle: string | null;
+		testName: string | null;
+		reportDate: string | null;
+		remarks: string | null;
+		resultSummary: string | null;
+		originalFileName: string | null;
+		fileSize: number | null;
+		uploadedAt: Date;
+	}> = [];
 
 	try {
 		userAppointments = await db.query.appointments.findMany({
@@ -37,6 +49,23 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 			orderBy: desc(testBookings.createdAt),
 			limit: 10
 		});
+
+		uploadedReports = await db
+			.select({
+				id: reports.id,
+				bookingId: reports.bookingId,
+				reportTitle: reports.reportTitle,
+				testName: reports.testName,
+				reportDate: reports.reportDate,
+				remarks: reports.remarks,
+				resultSummary: reports.resultSummary,
+				originalFileName: reports.originalFileName,
+				fileSize: reports.fileSize,
+				uploadedAt: reports.uploadedAt
+			})
+			.from(reports)
+			.where(eq(reports.userId, locals.user.id))
+			.orderBy(desc(reports.reportDate), desc(reports.uploadedAt));
 	} catch (err) {
 		console.warn('Dashboard DB load failed:', err);
 	}
@@ -120,17 +149,25 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	const memberStatus = await getUserBookingStatus(locals.user);
 	const requestedTab = url.searchParams.get('tab');
 	const initialTab =
-		requestedTab === 'appointments' || requestedTab === 'tests' || requestedTab === 'reference'
+		requestedTab === 'appointments' ||
+		requestedTab === 'tests' ||
+		requestedTab === 'reference' ||
+		requestedTab === 'reports'
 			? requestedTab
-			: mergedAppointments.length > 0 && mergedTestBookings.length === 0
-				? 'appointments'
-				: 'tests';
+			: uploadedReports.length > 0 && mergedTestBookings.length === 0
+				? 'reports'
+				: mergedAppointments.length > 0 &&
+					  mergedTestBookings.length === 0 &&
+					  uploadedReports.length === 0
+					? 'appointments'
+					: 'tests';
 
 	return {
 		user: locals.user,
 		appointments: mergedAppointments,
 		testBookings: mergedTestBookings,
 		testBookingTotal,
+		uploadedReports,
 		memberStatus,
 		initialTab
 	};

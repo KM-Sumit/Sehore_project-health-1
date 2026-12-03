@@ -1,10 +1,13 @@
 <script lang="ts">
 	import {
 		FlaskConical,
+		Droplets,
 		Stethoscope,
 		Clock,
 		ArrowRight,
-		Phone
+		Phone,
+		ShieldCheck,
+		CheckCircle2
 	} from 'lucide-svelte';
 
 	const keyTests = [
@@ -69,23 +72,24 @@
 		</h1>
 
 		<p class="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-			Book routine blood tests (Sugar, Jaundice, TB, CBC, Thyroid) and schedule appointments with specialist doctors with sample collection at your address.
+			Book routine blood tests (Sugar, Jaundice, TB, CBC, Thyroid) with home sample collection at your address, and schedule appointments with specialist doctors.
 		</p>
 
 		<div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
 			<a
-				href="/book-appointment"
-				class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-white bg-red-600 hover:bg-red-700 shadow-xs transition-colors text-sm sm:text-base cursor-pointer"
+				href="/book-test?category=Blood"
+				class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-bold text-white bg-red-600 hover:bg-red-700 shadow-sm ring-2 ring-red-600/15 transition-colors text-sm sm:text-base cursor-pointer"
 			>
-				<Stethoscope class="w-5 h-5" />
-				Book Doctor Appointment
+				<FlaskConical class="w-5 h-5" />
+				Book Blood Test
+				<ArrowRight class="w-4 h-4" />
 			</a>
 			<a
-				href="/book-test?category=Blood"
-				class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 transition-colors text-sm sm:text-base border border-slate-300"
+				href="/book-appointment"
+				class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-slate-800 bg-white hover:bg-slate-50 transition-colors text-sm sm:text-base border border-slate-300 shadow-2xs"
 			>
-				<FlaskConical class="w-5 h-5 text-red-600" />
-				Book Blood Test
+				<Stethoscope class="w-5 h-5 text-slate-600" />
+				Book Doctor Appointment
 			</a>
 		</div>
 		<p class="mt-3 text-xs text-slate-500">
@@ -94,60 +98,165 @@
 	</div>
 </section>
 
-<!-- Diagnostic Tests Grid -->
-<section class="py-14 bg-slate-50/70">
-	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
-			<div>
-				<h2 class="text-2xl font-bold text-slate-900">
-					Available Diagnostic Tests
-				</h2>
-				<p class="text-sm text-slate-500 mt-1">
-					Select a test to schedule blood sample collection at your preferred time.
-				</p>
-			</div>
-			<a
-				href="/book-test"
-				class="inline-flex items-center gap-1.5 text-sm font-semibold text-red-600 hover:text-red-700"
-			>
-				View all tests
-				<ArrowRight class="w-4 h-4" />
-			</a>
-		</div>
+<!-- Highlighted Blood Booking & Diagnostic Tests Section (Above Doctor Consultations) -->
+<section id="blood-booking" class="py-12 sm:py-14 bg-gradient-to-b from-red-50/50 via-slate-50/70 to-slate-50">
+	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
+		<!-- Featured Blood Booking Spotlight Card -->
+		<div class="rounded-2xl border-2 border-red-200 bg-gradient-to-br from-white via-red-50/55 to-rose-50/75 p-6 sm:p-8 shadow-sm">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+				<!-- Left: Priority Blood Booking Value Prop & Primary CTA -->
+				<div class="lg:col-span-7 space-y-5">
+					<div class="flex flex-wrap items-center gap-2">
+						<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600 text-white text-xs font-bold tracking-wide shadow-2xs">
+							<Droplets class="w-3.5 h-3.5" />
+							Primary Service • Blood Booking
+						</span>
+						<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
+							<CheckCircle2 class="w-3.5 h-3.5" />
+							Doorstep Sample Collection
+						</span>
+					</div>
 
-		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-			{#each keyTests as test}
-				<div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs hover:border-red-300 transition-all flex flex-col justify-between">
 					<div>
-						<div class="mb-2">
-							<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700">
-								{test.tag}
-							</span>
+						<h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+							Book Blood Tests at Home with Fast Digital Reports
+						</h2>
+						<p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+							Schedule a certified phlebotomist visit at your home or workplace for Blood Sugar, CBC, Liver Function (Jaundice), Thyroid, Vitamin, and TB panels.
+						</p>
+					</div>
+
+					<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+						<div class="flex items-center gap-2.5 bg-white/90 border border-red-100 rounded-xl px-3.5 py-2.5 text-xs">
+							<ShieldCheck class="w-4 h-4 text-red-600 shrink-0" />
+							<span class="font-semibold text-slate-800">Sterile Home Pickup</span>
 						</div>
-
-						<h3 class="text-base font-bold text-slate-900">{test.name}</h3>
-						<p class="text-xs text-slate-500 mt-1 leading-relaxed">{test.prep}</p>
-
-						<div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-1">
-							<Clock class="w-3.5 h-3.5 text-slate-400" />
-							<span>Report in {test.reportTime}</span>
+						<div class="flex items-center gap-2.5 bg-white/90 border border-red-100 rounded-xl px-3.5 py-2.5 text-xs">
+							<Clock class="w-4 h-4 text-red-600 shrink-0" />
+							<span class="font-semibold text-slate-800">Reports in 4–24 hrs</span>
+						</div>
+						<div class="flex items-center gap-2.5 bg-white/90 border border-red-100 rounded-xl px-3.5 py-2.5 text-xs">
+							<CheckCircle2 class="w-4 h-4 text-emerald-600 shrink-0" />
+							<span class="font-semibold text-slate-800">No Sign-Up Needed</span>
 						</div>
 					</div>
 
-					<div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between">
-						<div>
-							<span class="text-[11px] text-slate-400 block">Price</span>
-							<span class="text-lg font-bold text-slate-900">₹{test.price}</span>
-						</div>
+					<div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
+						<a
+							href="/book-test?category=Blood"
+							class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm sm:text-base shadow-sm transition-colors"
+						>
+							<FlaskConical class="w-5 h-5" />
+							Book Blood Test Now
+							<ArrowRight class="w-4 h-4" />
+						</a>
 						<a
 							href="/book-test"
-							class="px-4 py-2 text-xs font-bold text-white bg-red-600 hover:bg-red-700 rounded-lg shadow-xs transition-colors"
+							class="inline-flex items-center justify-center gap-1.5 px-5 py-3.5 rounded-xl bg-white hover:bg-red-50 text-red-700 border border-red-200 font-semibold text-sm transition-colors"
 						>
-							Book Test
+							Browse All Lab Tests
 						</a>
 					</div>
 				</div>
-			{/each}
+
+				<!-- Right: Quick Blood Panels Summary -->
+				<div class="lg:col-span-5 bg-white rounded-xl border border-red-100 p-5 shadow-xs space-y-3">
+					<div class="flex items-center justify-between border-b border-slate-100 pb-3">
+						<div class="flex items-center gap-2">
+							<div class="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center">
+								<FlaskConical class="w-4 h-4" />
+							</div>
+							<div>
+								<h3 class="text-sm font-bold text-slate-900">Popular Blood Tests</h3>
+								<p class="text-[11px] text-slate-500">Tap to start home sample booking</p>
+							</div>
+						</div>
+						<span class="text-[11px] font-semibold text-red-700 bg-red-50 px-2 py-0.5 rounded-md">
+							From ₹150
+						</span>
+					</div>
+
+					<div class="divide-y divide-slate-100">
+						{#each keyTests.slice(0, 4) as quickTest}
+							<a
+								href="/book-test?category=Blood"
+								class="py-2.5 flex items-center justify-between gap-3 group hover:bg-red-50/40 -mx-2 px-2 rounded-lg transition-colors"
+							>
+								<div class="min-w-0">
+									<p class="text-xs font-semibold text-slate-900 group-hover:text-red-700 truncate">
+										{quickTest.name}
+									</p>
+									<p class="text-[11px] text-slate-500">
+										{quickTest.tag} • {quickTest.reportTime}
+									</p>
+								</div>
+								<div class="flex items-center gap-2 shrink-0">
+									<span class="text-xs font-bold text-slate-900">₹{quickTest.price}</span>
+									<span class="text-[11px] font-semibold text-red-600 group-hover:underline">
+										Book
+									</span>
+								</div>
+							</a>
+						{/each}
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Diagnostic Tests Grid -->
+		<div>
+			<div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+				<div>
+					<h2 class="text-2xl font-bold text-slate-900">
+						Available Diagnostic &amp; Blood Tests
+					</h2>
+					<p class="text-sm text-slate-500 mt-1">
+						Select a test to schedule blood sample collection at your preferred time.
+					</p>
+				</div>
+				<a
+					href="/book-test"
+					class="inline-flex items-center gap-1.5 text-sm font-semibold text-red-600 hover:text-red-700"
+				>
+					View all tests
+					<ArrowRight class="w-4 h-4" />
+				</a>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+				{#each keyTests as test}
+					<div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs hover:border-red-300 transition-all flex flex-col justify-between">
+						<div>
+							<div class="mb-2">
+								<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-red-50 text-red-700 border border-red-100">
+									{test.tag}
+								</span>
+							</div>
+
+							<h3 class="text-base font-bold text-slate-900">{test.name}</h3>
+							<p class="text-xs text-slate-500 mt-1 leading-relaxed">{test.prep}</p>
+
+							<div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-1">
+								<Clock class="w-3.5 h-3.5 text-slate-400" />
+								<span>Report in {test.reportTime}</span>
+							</div>
+						</div>
+
+						<div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between">
+							<div>
+								<span class="text-[11px] text-slate-400 block">Price</span>
+								<span class="text-lg font-bold text-slate-900">₹{test.price}</span>
+							</div>
+							<a
+								href="/book-test"
+								class="px-4 py-2 text-xs font-bold text-white bg-red-600 hover:bg-red-700 rounded-lg shadow-xs transition-colors"
+							>
+								Book Test
+							</a>
+						</div>
+					</div>
+				{/each}
+			</div>
 		</div>
 	</div>
 </section>

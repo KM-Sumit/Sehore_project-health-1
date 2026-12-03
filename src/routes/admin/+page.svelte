@@ -10,7 +10,8 @@
 		ExternalLink,
 		Stethoscope,
 		Globe,
-		Filter
+		Filter,
+		FileUp
 	} from 'lucide-svelte';
 	import Button from '$components/Button.svelte';
 	import Badge from '$components/Badge.svelte';
@@ -37,10 +38,14 @@
 				Live tracking for patient appointment requests, doctor QR code referrals, direct website bookings, and commission payouts.
 			</p>
 		</div>
-		<div class="flex items-center gap-2">
+		<div class="flex flex-wrap items-center gap-2">
 			<Button variant="outline" size="sm" href="/admin/appointments">
 				<CalendarCheck class="w-3.5 h-3.5 mr-1" />
 				All Appointment Requests
+			</Button>
+			<Button variant="outline" size="sm" href="/admin/reports">
+				<FileUp class="w-3.5 h-3.5 mr-1" />
+				Upload Reports
 			</Button>
 			<Button variant="primary" size="sm" href="/admin/doctors">
 				<QrCode class="w-3.5 h-3.5 mr-1" />

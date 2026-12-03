@@ -58,7 +58,9 @@ export const usersRelations = relations(users, ({ many }) => ({
 	appointments: many(appointments),
 	testBookings: many(testBookings),
 	payments: many(payments),
-	sessions: many(sessions)
+	sessions: many(sessions),
+	reports: many(reports, { relationName: 'patientReports' }),
+	uploadedReports: many(reports, { relationName: 'uploadedByAdmin' })
 }));
 
 // ── Doctors ──────────────────────────────────────────────────────────────────
@@ -216,18 +218,35 @@ export const testBookingItemsRelations = relations(testBookingItems, ({ one }) =
 
 export const reports = pgTable('reports', {
 	id: uuid('id').primaryKey().defaultRandom(),
-	bookingId: uuid('booking_id')
-		.notNull()
-		.references(() => testBookings.id),
-	testId: uuid('test_id')
-		.notNull()
-		.references(() => tests.id),
+	userId: uuid('user_id').references(() => users.id, { onDelete: 'cascade' }),
+	bookingId: uuid('booking_id').references(() => testBookings.id, { onDelete: 'set null' }),
+	testId: uuid('test_id').references(() => tests.id, { onDelete: 'set null' }),
+	reportTitle: text('report_title'),
+	testName: text('test_name'),
+	reportDate: date('report_date'),
+	remarks: text('remarks'),
 	fileUrl: text('file_url').notNull(),
+	storageKey: text('storage_key'),
+	storageProvider: text('storage_provider').default('local'),
+	originalFileName: text('original_file_name'),
+	fileSize: integer('file_size'),
+	fileHash: text('file_hash'),
 	resultSummary: text('result_summary'),
+	uploadedBy: uuid('uploaded_by').references(() => users.id, { onDelete: 'set null' }),
 	uploadedAt: timestamp('uploaded_at', { withTimezone: true }).notNull().defaultNow()
 });
 
 export const reportsRelations = relations(reports, ({ one }) => ({
+	user: one(users, {
+		fields: [reports.userId],
+		references: [users.id],
+		relationName: 'patientReports'
+	}),
+	uploader: one(users, {
+		fields: [reports.uploadedBy],
+		references: [users.id],
+		relationName: 'uploadedByAdmin'
+	}),
 	booking: one(testBookings, { fields: [reports.bookingId], references: [testBookings.id] }),
 	test: one(tests, { fields: [reports.testId], references: [tests.id] })
 }));
