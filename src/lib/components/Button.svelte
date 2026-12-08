@@ -57,7 +57,7 @@
 			variantClasses[variant],
 			sizeClasses[size],
 			fullWidth ? "w-full" : "",
-			disabled || (loading && type === "submit")
+			disabled || loading
 				? "opacity-50 cursor-not-allowed pointer-events-none"
 				: "",
 			className,
