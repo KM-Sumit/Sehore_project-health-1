@@ -65,7 +65,6 @@ function shouldUseSecureCookies(): boolean {
 	return (NODE_ENV || process.env.NODE_ENV) === 'production' || process.env.VERCEL === '1';
 }
 
-const isProduction = (NODE_ENV || process.env.NODE_ENV) === 'production' || process.env.VERCEL === '1';
 const secureCookies = shouldUseSecureCookies();
 
 export function accessTokenCookieOptions(): { path: string; httpOnly: boolean; sameSite: 'strict'; secure: boolean; maxAge: number } {
@@ -85,7 +84,7 @@ export function refreshTokenCookieOptions(): { path: string; httpOnly: boolean; 
 		path: '/',
 		httpOnly: true,
 		sameSite: 'strict' as const,
-		secure: isProduction,
+		secure: secureCookies,
 		maxAge: ttlMs
 	};
 }
