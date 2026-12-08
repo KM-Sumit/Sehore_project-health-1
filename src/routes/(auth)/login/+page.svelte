@@ -1,7 +1,6 @@
 <script lang="ts">
-	import { Plus, Lock, Mail, ArrowRight } from 'lucide-svelte';
+	import { Plus, ArrowRight } from 'lucide-svelte';
 	import Button from '$components/Button.svelte';
-	import Input from '$components/Input.svelte';
 
 	let { form } = $props();
 
@@ -77,6 +76,7 @@
 					id="email"
 					name="email"
 					type="email"
+					autocomplete="username"
 					required
 					bind:value={email}
 					placeholder="you@example.com"
@@ -93,6 +93,7 @@
 					id="password"
 					name="password"
 					type="password"
+					autocomplete="current-password"
 					required
 					bind:value={password}
 					placeholder="••••••••"
