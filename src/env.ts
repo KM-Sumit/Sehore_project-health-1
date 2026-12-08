@@ -7,11 +7,12 @@ import { defineEnvVars } from '@sveltejs/kit/env';
  */
 export const variables = defineEnvVars({
 	DATABASE_URL: {
-		description: 'PostgreSQL connection string (pooled for app traffic)',
-		schema: (value) => {
-			if (!value) throw new Error('DATABASE_URL is required');
-			return value;
-		}
+		description:
+			'PostgreSQL connection string (pooled for app traffic). Required at runtime; validated lazily on first database use.',
+		// Deliberately optional here: SvelteKit evaluates env declarations while
+		// analysing routes during `vite build`, where the database is never used.
+		// The database module enforces this at runtime when a connection is needed.
+		schema: (value) => value
 	},
 	DATABASE_URL_UNPOOLED: {
 		description: 'Direct PostgreSQL connection string (used for migrations)',

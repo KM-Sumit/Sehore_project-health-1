@@ -1,6 +1,6 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { eq } from 'drizzle-orm';
-import { env } from '$env/dynamic/private';
+import { ADMIN_EMAIL, ADMIN_STAFF_ID, ADMIN_STAFF_SECRET, NODE_ENV } from '$app/env/private';
 import { db } from '$lib/server/db';
 import { users } from '$lib/server/db/schema';
 import { hashPassword } from './index';
@@ -33,7 +33,7 @@ const DEV_ADMIN_SECRET = 'Admin@123';
 
 function isProductionRuntime(): boolean {
 	return (
-		env.NODE_ENV === 'production' ||
+		NODE_ENV === 'production' ||
 		process.env.NODE_ENV === 'production' ||
 		process.env.VERCEL === '1'
 	);
@@ -51,9 +51,9 @@ export interface AdminCredentials {
  * Returns null when they are not configured in production.
  */
 export function getAdminCredentials(): AdminCredentials | null {
-	const id = (env.ADMIN_STAFF_ID ?? '').trim();
-	const secret = (env.ADMIN_STAFF_SECRET ?? '').trim();
-	const email = ((env.ADMIN_EMAIL ?? '').trim() || DEFAULT_ADMIN_EMAIL).toLowerCase();
+	const id = (ADMIN_STAFF_ID ?? '').trim();
+	const secret = (ADMIN_STAFF_SECRET ?? '').trim();
+	const email = ((ADMIN_EMAIL ?? '').trim() || DEFAULT_ADMIN_EMAIL).toLowerCase();
 
 	if (id && secret) {
 		return { id, secret, email };

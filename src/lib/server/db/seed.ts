@@ -4,15 +4,15 @@ import { eq } from 'drizzle-orm';
 import { createHash, randomBytes } from 'node:crypto';
 import * as schema from './schema';
 
-const DATABASE_URL = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
-if (!DATABASE_URL) {
-	throw new Error('DATABASE_URL environment variable is required');
-}
-
-const client = postgres(DATABASE_URL);
-const db = drizzle(client, { schema });
-
 async function seed() {
+	const databaseUrl = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
+	if (!databaseUrl) {
+		throw new Error('DATABASE_URL environment variable is required');
+	}
+
+	const client = postgres(databaseUrl);
+	const db = drizzle(client, { schema });
+
 	console.log('🌱 Seeding database...\n');
 
 	// ── Seed Doctors ───────────────────────────────────────────────────────────

@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { REDIS_URL } from '$app/env/private';
 import Redis from 'ioredis';
 
 /**
@@ -18,7 +18,7 @@ let redis: Redis | null = null;
 
 function getRedis(): Redis | null {
 	if (redis !== null) return redis;
-	const redisUrl = env.REDIS_URL || process.env.REDIS_URL;
+	const redisUrl = REDIS_URL || process.env.REDIS_URL;
 	if (!redisUrl) return null;
 	try {
 		redis = new Redis(redisUrl, {

@@ -1,9 +1,9 @@
-import { env } from '$env/dynamic/private';
+import { JWT_SECRET, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET } from '$app/env/private';
 
 function getPaymentSecret(): string {
 	return (
-		env.RAZORPAY_KEY_SECRET ||
-		env.JWT_SECRET ||
+		RAZORPAY_KEY_SECRET ||
+		JWT_SECRET ||
 		process.env.JWT_SECRET ||
 		'bloodline-demo-payment-secret-2026'
 	);
@@ -42,8 +42,8 @@ export async function createOrder(
 	amount: number,
 	receipt: string
 ): Promise<{ id: string; amount: number; currency: string; receipt: string; status: string }> {
-	const keyId = env.RAZORPAY_KEY_ID || '';
-	const keySecret = env.RAZORPAY_KEY_SECRET || '';
+	const keyId = RAZORPAY_KEY_ID || '';
+	const keySecret = RAZORPAY_KEY_SECRET || '';
 	if (!keyId || !keySecret || keyId.includes('mock') || keySecret.includes('mock')) {
 		throw new Error('Using local mock Razorpay gateway');
 	}

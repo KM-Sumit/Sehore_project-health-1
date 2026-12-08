@@ -1,5 +1,5 @@
 import { SignJWT, jwtVerify } from 'jose';
-import { env } from '$env/dynamic/private';
+import { GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI, JWT_SECRET } from '$app/env/private';
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 
 // ── Password Hashing (PBKDF2-SHA256 via node:crypto — works in Bun & Node) ──
@@ -52,7 +52,7 @@ interface TokenPayload {
 
 function getSecret() {
 	const secret =
-		env.JWT_SECRET || process.env.JWT_SECRET || 'Bloodline Pathology-default-secret-key-medical-app';
+		JWT_SECRET || process.env.JWT_SECRET || 'Bloodline Pathology-default-secret-key-medical-app';
 	return new TextEncoder().encode(secret);
 }
 
@@ -81,8 +81,8 @@ export function generateOAuthState(): string {
 
 export function getGoogleAuthUrl(state: string): string {
 	const params = new URLSearchParams({
-		client_id: env.GOOGLE_CLIENT_ID!,
-		redirect_uri: env.GOOGLE_REDIRECT_URI!,
+		client_id: GOOGLE_CLIENT_ID!,
+		redirect_uri: GOOGLE_REDIRECT_URI!,
 		response_type: 'code',
 		scope: 'openid email profile',
 		access_type: 'offline',
@@ -107,9 +107,9 @@ export async function getGoogleUser(
 		headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
 		body: new URLSearchParams({
 			code,
-			client_id: env.GOOGLE_CLIENT_ID!,
-			client_secret: env.GOOGLE_CLIENT_SECRET!,
-			redirect_uri: env.GOOGLE_REDIRECT_URI!,
+			client_id: GOOGLE_CLIENT_ID!,
+			client_secret: GOOGLE_CLIENT_SECRET!,
+			redirect_uri: GOOGLE_REDIRECT_URI!,
 			grant_type: 'authorization_code'
 		})
 	});

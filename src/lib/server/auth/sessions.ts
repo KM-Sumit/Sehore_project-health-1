@@ -1,6 +1,6 @@
 import { SignJWT, jwtVerify } from 'jose';
 import { eq, and, isNull } from 'drizzle-orm';
-import { env } from '$env/dynamic/private';
+import { JWT_SECRET, NODE_ENV, SESSION_ACCESS_TTL, SESSION_REFRESH_TTL } from '$app/env/private';
 import { db } from '$lib/server/db';
 import { sessions, users } from '$lib/server/db/schema';
 import { authFallbackStore } from './fallbackStore';
@@ -24,12 +24,12 @@ interface TokenPayload {
 
 function getSecret(): Uint8Array {
 	const secret =
-		env.JWT_SECRET || process.env.JWT_SECRET || 'Bloodline Pathology-default-secret-key-change-in-production';
+		JWT_SECRET || process.env.JWT_SECRET || 'Bloodline Pathology-default-secret-key-change-in-production';
 	return new TextEncoder().encode(secret);
 }
 
-const ACCESS_TTL = env.SESSION_ACCESS_TTL || process.env.SESSION_ACCESS_TTL || '7d';
-const REFRESH_TTL = env.SESSION_REFRESH_TTL || process.env.SESSION_REFRESH_TTL || '7d';
+const ACCESS_TTL = SESSION_ACCESS_TTL || process.env.SESSION_ACCESS_TTL || '7d';
+const REFRESH_TTL = SESSION_REFRESH_TTL || process.env.SESSION_REFRESH_TTL || '7d';
 
 export async function signAccessToken(payload: Omit<TokenPayload, 'type'>): Promise<string> {
 	return new SignJWT({ ...payload, type: 'access' })
@@ -57,7 +57,7 @@ export async function verifyJwt(token: string): Promise<TokenPayload | null> {
 }
 
 
-const isProduction = (env.NODE_ENV || process.env.NODE_ENV) === 'production' || process.env.VERCEL === '1';
+const isProduction = (NODE_ENV || process.env.NODE_ENV) === 'production' || process.env.VERCEL === '1';
 
 export function accessTokenCookieOptions(): { path: string; httpOnly: boolean; sameSite: 'strict'; secure: boolean; maxAge: number } {
 	const ttlMs = parseTtlMs(ACCESS_TTL);
