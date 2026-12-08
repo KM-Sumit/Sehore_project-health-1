@@ -57,7 +57,16 @@ export async function verifyJwt(token: string): Promise<TokenPayload | null> {
 }
 
 
+// Use Secure cookies only when the public request is HTTPS. This allows local/temporary HTTP deployments
+// (such as sslip.io) to complete a session while keeping cookies Secure on HTTPS production domains.
+function shouldUseSecureCookies(): boolean {
+	const configuredOrigin = process.env.ORIGIN || process.env.APP_URL || '';
+	if (configuredOrigin) return configuredOrigin.startsWith('https://');
+	return (NODE_ENV || process.env.NODE_ENV) === 'production' || process.env.VERCEL === '1';
+}
+
 const isProduction = (NODE_ENV || process.env.NODE_ENV) === 'production' || process.env.VERCEL === '1';
+const secureCookies = shouldUseSecureCookies();
 
 export function accessTokenCookieOptions(): { path: string; httpOnly: boolean; sameSite: 'strict'; secure: boolean; maxAge: number } {
 	const ttlMs = parseTtlMs(ACCESS_TTL);
@@ -65,7 +74,7 @@ export function accessTokenCookieOptions(): { path: string; httpOnly: boolean; s
 		path: '/',
 		httpOnly: true,
 		sameSite: 'strict' as const,
-		secure: isProduction,
+		secure: secureCookies,
 		maxAge: ttlMs
 	};
 }
