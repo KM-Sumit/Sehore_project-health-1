@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="app_name">Bloodline Pathology</string>
+	<string name="asset_statements" translatable="false">[{&quot;relation&quot;:[&quot;delegate_permission/common.handle_all_urls&quot;],&quot;target&quot;:{&quot;namespace&quot;:&quot;android_app&quot;,&quot;package_name&quot;:&quot;in.bloodlinepathology.app&quot;,&quot;sha256_cert_fingerprints&quot;:[&quot;B5:B4:48:75:73:E8:0B:E5:CC:99:83:05:AD:C7:42:1E:2A:20:BE:62:4D:7F:36:D5:CA:F2:E7:BC:B8:FA:93:DC&quot;]}}]</string>
+	<string name="no_app_for_link">Is link ko kholne ke liye koi app nahi mila.</string>
+	<string name="download_started">Download shuru ho gaya. Notification mein progress dekhein.</string>
+	<string name="download_failed">Download shuru nahi ho paya.</string>
+	<string name="press_back_again">App band karne ke liye dobara Back dabayein.</string>
+	<string name="reloading">App reload ho raha hai\u2026</string>
+	<string name="offline_title">You\'re offline</string>
+	<string name="offline_message">We could not reach the website. Please check your internet connection and try again.</string>
+	<string name="offline_message_hindi">Internet connection check karke dobara try karein.</string>
+	<string name="try_again">Try again</string>
+</resources>

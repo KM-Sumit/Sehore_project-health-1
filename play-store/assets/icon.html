@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Bloodline Pathology icon</title>
+		<style>
+			html,
+			body {
+				margin: 0;
+				padding: 0;
+				width: 1024px;
+				height: 1024px;
+				overflow: hidden;
+			}
+			html {
+				background: #991b1b;
+			}
+			body {
+				background: linear-gradient(145deg, #ef4444 0%, #dc2626 48%, #991b1b 100%);
+			}
+			.shine {
+				position: absolute;
+				width: 760px;
+				height: 760px;
+				border-radius: 50%;
+				top: -300px;
+				left: -220px;
+				background: radial-gradient(
+					circle,
+					rgba(255, 255, 255, 0.22) 0%,
+					rgba(255, 255, 255, 0) 68%
+				);
+			}
+			.droplet {
+				position: absolute;
+				left: 50%;
+				top: 50%;
+				width: 600px;
+				height: 600px;
+				transform: translate(-50%, -50%);
+				filter: drop-shadow(0 26px 40px rgba(80, 0, 0, 0.28));
+			}
+		</style>
+	</head>
+	<body>
+		<div class="shine"></div>
+		<svg class="droplet" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+			<path
+				d="M100 16 C100 16 34 90 34 130 a66 66 0 0 0 132 0 C166 90 100 16 100 16 Z"
+				fill="#ffffff"
+			/>
+			<path
+				d="M87 88 h26 v26 h26 v26 h-26 v26 h-26 v-26 h-26 v-26 h26 z"
+				fill="#dc2626"
+			/>
+		</svg>
+	</body>
+</html>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+	android:width="120dp"
+	android:height="120dp"
+	android:viewportWidth="108"
+	android:viewportHeight="108">
+	<!-- Splash mark: white blood drop with a red cross -->
+	<path
+		android:fillColor="#FFFFFF"
+		android:pathData="M54,14 C54,14 30,43 30,62 a24,24 0 0 0 48,0 C78,43 54,14 54,14 Z" />
+	<path
+		android:fillColor="#DC2626"
+		android:pathData="M48,50 h12 v12 h12 v12 h-12 v12 h-12 v-12 h-12 v-12 h12 z" />
+</vector>

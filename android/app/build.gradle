@@ -1,0 +1,93 @@
+plugins {
+	id 'com.android.application'
+}
+
+/*
+ * Release signing.
+ *
+ * `keys/keystore.properties` is gitignored and is the only place the keystore
+ * password lives. If it is missing (for example on a fresh clone), release
+ * builds are left unsigned instead of failing configuration.
+ */
+def keystorePropertiesFile = rootProject.file('../keys/keystore.properties')
+def keystoreProperties = new Properties()
+def hasReleaseKeystore = keystorePropertiesFile.exists()
+if (hasReleaseKeystore) {
+	keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+/*
+ * Public web app URL. Override without editing files:
+ *   ./gradlew bundleRelease -PappUrl=https://blood-line.in
+ * The host is reused for the verified App Link intent filter.
+ */
+def appUrl = (project.findProperty('appUrl') ?: 'https://blood-line.in').toString()
+def appHost = new java.net.URI(appUrl).host ?: 'blood-line.in'
+
+android {
+	namespace 'in.bloodlinepathology.app'
+	compileSdk 35
+
+	defaultConfig {
+		applicationId 'in.bloodlinepathology.app'
+		minSdk 21
+		targetSdk 35
+		versionCode 4
+		versionName '1.0.3'
+
+		manifestPlaceholders = [
+			appUrl : appUrl,
+			appHost: appHost
+		]
+
+		resValue 'string', 'web_url', appUrl
+	}
+
+	signingConfigs {
+		if (hasReleaseKeystore) {
+			release {
+				storeFile rootProject.file(keystoreProperties['storeFile'])
+				storePassword keystoreProperties['storePassword']
+				keyAlias keystoreProperties['keyAlias']
+				keyPassword keystoreProperties['keyPassword']
+			}
+		}
+	}
+
+	buildTypes {
+		release {
+			minifyEnabled false
+			shrinkResources false
+			if (hasReleaseKeystore) {
+				signingConfig signingConfigs.release
+			}
+		}
+		debug {
+			applicationIdSuffix '.debug'
+			versionNameSuffix '-debug'
+		}
+	}
+
+	compileOptions {
+		sourceCompatibility JavaVersion.VERSION_17
+		targetCompatibility JavaVersion.VERSION_17
+	}
+
+	lint {
+		// Keep release builds fast and offline-friendly. Run `./gradlew lint`
+		// separately when a full lint report is needed.
+		checkReleaseBuilds false
+		abortOnError false
+	}
+}
+
+dependencies {
+	/*
+	 * No third-party runtime dependencies.
+	 *
+	 * The app is a native WebView shell: it owns the splash screen, status bar,
+	 * back navigation, file uploads, downloads and the offline error page, and
+	 * renders the live website inside the app. Nothing here can drift out of
+	 * sync with the browser installed on the phone.
+	 */
+}

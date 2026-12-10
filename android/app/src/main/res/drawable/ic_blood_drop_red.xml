@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+	android:width="64dp"
+	android:height="64dp"
+	android:viewportWidth="108"
+	android:viewportHeight="108">
+	<!-- Red blood drop with a white cross, used on the offline card. -->
+	<path
+		android:fillColor="#DC2626"
+		android:pathData="M54,10 C54,10 28,42 28,63 a26,26 0 0 0 52,0 C80,42 54,10 54,10 Z" />
+	<path
+		android:fillColor="#FFFFFF"
+		android:pathData="M48,50 h12 v12 h12 v12 h-12 v12 h-12 v-12 h-12 v-12 h12 z" />
+</vector>

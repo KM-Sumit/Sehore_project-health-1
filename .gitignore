@@ -14,3 +14,18 @@ vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
 .neon
+
+# Android / Play Store signing (never commit secrets)
+keys/
+*.jks
+*.keystore
+keystore.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+play-store/app-release.aab
+play-store/app-release.apk
+play-store/app.apk
+play-store/bloodline-upload-key.jks

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+	android:width="108dp"
+	android:height="108dp"
+	android:viewportWidth="108"
+	android:viewportHeight="108">
+	<!-- White blood drop with a red cross, kept inside the adaptive-icon safe zone -->
+	<path
+		android:fillColor="#FFFFFF"
+		android:pathData="M54,24 C54,24 34,48 34,64 a20,20 0 0 0 40,0 C74,48 54,24 54,24 Z" />
+	<path
+		android:fillColor="#DC2626"
+		android:pathData="M50,54 h8 v8 h8 v8 h-8 v8 h-8 v-8 h-8 v-8 h8 z" />
+</vector>
