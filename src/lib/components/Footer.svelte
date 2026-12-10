@@ -162,13 +162,33 @@
 		</div>
 
 		<div
-			class="border-t border-slate-200 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-3"
+			class="border-t border-slate-200 mt-10 pt-6 flex flex-col gap-3 text-xs text-slate-400"
 		>
-			<p>
-				&copy; {new Date().getFullYear()} Bloodline Pathology Diagnostic
-				Laboratories. All rights reserved.
-			</p>
-			<p class="text-[11px]">
+			<div
+				class="flex flex-col sm:flex-row items-center justify-between gap-3"
+			>
+				<p>
+					&copy; {new Date().getFullYear()} Bloodline Pathology Diagnostic
+					Laboratories. All rights reserved.
+				</p>
+				<nav
+					class="flex items-center gap-3"
+					aria-label="Legal links"
+				>
+					<a
+						href="/privacy"
+						class="hover:text-red-600 transition-colors"
+						>Privacy Policy</a
+					>
+					<span class="text-slate-300" aria-hidden="true">|</span>
+					<a
+						href="/account-deletion"
+						class="hover:text-red-600 transition-colors"
+						>Account Deletion</a
+					>
+				</nav>
+			</div>
+			<p class="text-center sm:text-right text-[11px]">
 				Reports are intended strictly for clinical evaluation by a
 				qualified medical practitioner.
 			</p>

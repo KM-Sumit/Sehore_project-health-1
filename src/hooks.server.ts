@@ -1,6 +1,7 @@
 import type { Handle } from '@sveltejs/kit';
 import { redirect } from '@sveltejs/kit';
 import { getSessionFromRequest } from '$lib/server/auth/sessions';
+import { assetlinks } from '$lib/server/assetlinks';
 
 const PROTECTED_PREFIXES = ['/dashboard', '/profile', '/admin'];
 const ADMIN_PREFIXES = ['/admin'];
@@ -17,6 +18,18 @@ function withNoStore(response: Response): Response {
 }
 
 export const handle: Handle = async ({ event, resolve }) => {
+	// Digital Asset Links must be reachable at this exact path for the Android
+	// app to be verified as the owner of the website (Trusted Web Activity).
+	// Vite does not copy dot-directories from `static`, so serve it here.
+	if (event.url.pathname === '/.well-known/assetlinks.json') {
+		return new Response(JSON.stringify(assetlinks, null, 2), {
+			headers: {
+				'content-type': 'application/json; charset=utf-8',
+				'cache-control': 'public, max-age=3600'
+			}
+		});
+	}
+
 	let session: Awaited<ReturnType<typeof getSessionFromRequest>> = null;
 
 	try {
